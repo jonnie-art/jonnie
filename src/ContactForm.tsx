@@ -17,10 +17,10 @@ export function ContactForm() {
 
   function validate(): Errors {
     const next: Errors = {};
-    if (!name.trim()) next.name = "Please tell us your name.";
-    if (!EMAIL_RE.test(email)) next.email = "Enter a valid email address.";
+    if (!name.trim()) next.name = "请填写您的姓名。";
+    if (!EMAIL_RE.test(email)) next.email = "请输入有效的邮箱地址。";
     if (message.trim().length < 10)
-      next.message = "Message should be at least 10 characters.";
+      next.message = "留言至少需要 10 个字符。";
     return next;
   }
 
@@ -36,10 +36,10 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div className="contact-success" role="status">
-        <h3>Thank you, {name.trim()}.</h3>
+        <h3>谢谢您，{name.trim()}。</h3>
         <p>
-          Your message is on its way to the studio. We&rsquo;ll reply to{" "}
-          <strong>{email}</strong> soon.
+          您的留言正在发送至工作室，我们会尽快回复至{" "}
+          <strong>{email}</strong>。
         </p>
         <button
           className="btn btn-ghost"
@@ -52,7 +52,7 @@ export function ContactForm() {
             setSubmitted(false);
           }}
         >
-          Send another message
+          再发送一条留言
         </button>
       </div>
     );
@@ -61,7 +61,7 @@ export function ContactForm() {
   return (
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
       <div className="field">
-        <label htmlFor="name">Name</label>
+        <label htmlFor="name">姓名</label>
         <input
           id="name"
           name="name"
@@ -74,7 +74,7 @@ export function ContactForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="email">Email</label>
+        <label htmlFor="email">邮箱</label>
         <input
           id="email"
           name="email"
@@ -87,7 +87,7 @@ export function ContactForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="message">Message</label>
+        <label htmlFor="message">留言</label>
         <textarea
           id="message"
           name="message"
@@ -100,7 +100,7 @@ export function ContactForm() {
       </div>
 
       <button className="btn btn-primary" type="submit">
-        Send message
+        发送留言
       </button>
     </form>
   );

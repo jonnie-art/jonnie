@@ -12,8 +12,8 @@ function readInitial(): Record<string, boolean> {
 }
 
 /**
- * Tracks which artworks the visitor has liked and persists the set to
- * localStorage so the choice survives reloads.
+ * 记录访客喜欢过的作品，并将其持久化到 localStorage，
+ * 以便刷新页面后依然保留选择。
  */
 export function useLikes() {
   const [likes, setLikes] = useState<Record<string, boolean>>(readInitial);
@@ -22,7 +22,7 @@ export function useLikes() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(likes));
     } catch {
-      // Ignore write failures (e.g. private mode); UI still works in-session.
+      // 忽略写入失败（例如隐私模式）；界面在当前会话中仍可正常使用。
     }
   }, [likes]);
 
